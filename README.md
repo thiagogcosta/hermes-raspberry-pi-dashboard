@@ -3,7 +3,9 @@
 App para macOS que abre, com um clique, o dashboard do [Hermes Agent](https://github.com/NousResearch/hermes-agent)
 rodando num Raspberry Pi (via Docker, como no projeto `hermes-raspberry-pi`).
 
-![ícone](assets/icon.png)
+<p align="center"><img src="assets/icon.png" width="128" height="128" alt="Ícone do Hermes Dashboard"></p>
+
+**Versão atual:** 1.0.0
 
 ## Como funciona
 
@@ -62,22 +64,43 @@ src/get-link.sh            roda o comando no Pi e extrai o 2º link
 assets/                    ícone (.icns, .png) e o script Swift que o desenha
 scripts/build.sh           gera "Hermes Dashboard.app" em ./build
 Casks/hermes-dashboard.rb  cask do Homebrew (constrói o app a partir da tag v<VERSION>)
-VERSION                    versão atual
+VERSION                    versão atual (atualizada pelo make bump_*)
+Makefile                   atalhos de build, instalação e versão
 ```
 
-Build local:
+Comandos (`make help` lista todos):
 
-```bash
-scripts/build.sh && open build
 ```
-
-Regerar o ícone: `swift assets/icon.swift assets/icon.png` e depois converta para `.icns` com `iconutil`.
+make build        gera build/Hermes Dashboard.app
+make install      gera e copia o app para /Applications
+make uninstall    remove o app de /Applications
+make open         abre o app instalado
+make logs         mostra o registro da última execução
+make icon         regera assets/icon.png e assets/Hermes.icns
+make bump_patch   ex.: 1.0.0 -> 1.0.1 (commit + tag)
+make bump_minor   ex.: 1.0.0 -> 1.1.0
+make bump_major   ex.: 1.0.0 -> 2.0.0
+```
 
 ### Lançar uma versão
 
-1. Atualize `VERSION` e o `version` em `Casks/hermes-dashboard.rb` (os dois iguais).
-2. Faça o commit, crie a tag e envie:
+`make bump_patch` (ou `bump_minor`/`bump_major`) atualiza `VERSION`, o `version` do cask e a versão no README,
+faz o commit e cria a tag `v<versão>`. Depois é só enviar:
 
 ```bash
-git tag v$(cat VERSION) && git push origin main --tags
+git push origin main --tags
 ```
+
+---
+
+## Contribuidores <sup>2</sup>
+
+<p>
+  <a href="https://github.com/thiagogcosta"><img src="docs/contributors/thiagogcosta.svg" width="32" height="32" alt="@thiagogcosta" align="middle"></a>
+  <a href="https://github.com/thiagogcosta"><b>thiagogcosta</b></a> Thiago Costa
+</p>
+
+<p>
+  <a href="https://github.com/claude"><img src="docs/contributors/claude.svg" width="32" height="32" alt="@claude" align="middle"></a>
+  <a href="https://github.com/claude"><b>claude</b></a> Claude
+</p>
