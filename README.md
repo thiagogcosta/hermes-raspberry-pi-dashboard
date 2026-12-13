@@ -5,7 +5,7 @@ rodando num Raspberry Pi (via Docker, como no projeto `hermes-raspberry-pi`).
 
 <p align="center"><img src="assets/icon.png" width="128" height="128" alt="Ícone do Hermes Dashboard"></p>
 
-**Versão atual:** 1.0.1
+**Versão atual:** 1.0.2
 
 ## Como funciona
 

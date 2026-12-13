@@ -1,5 +1,5 @@
 cask "hermes-dashboard" do
-  version "1.0.1"
+  version "1.0.2"
   sha256 :no_check
 
   # The repository is private and Homebrew downloads inside a sandbox with no
