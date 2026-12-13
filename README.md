@@ -25,8 +25,11 @@ O repositório é privado, então o `git` precisa ter acesso a ele (as mesmas cr
 
 ```bash
 brew tap thiagogcosta/hermes-dashboard https://github.com/thiagogcosta/hermes-raspberry-pi-dashboard.git
+brew trust thiagogcosta/hermes-dashboard
 brew install --cask hermes-dashboard
 ```
+
+O `brew trust` autoriza o Homebrew a carregar casks deste tap, que não é oficial.
 
 Atualizar:
 
