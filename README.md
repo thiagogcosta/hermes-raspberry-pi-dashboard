@@ -21,7 +21,8 @@ O Hermes leva uns 40 segundos para responder no Pi; o app mostra um aviso enquan
 
 ## Instalação (Homebrew)
 
-O repositório é privado, então o `git` precisa ter acesso a ele (as mesmas credenciais que você usa para `git clone`).
+O repositório é privado: o `brew tap` clona com as suas credenciais do GitHub (as mesmas do `git clone`), e a
+instalação usa essa cópia local do tap, então o `brew install` não precisa de credenciais.
 
 ```bash
 brew tap thiagogcosta/hermes-dashboard https://github.com/thiagogcosta/hermes-raspberry-pi-dashboard.git
