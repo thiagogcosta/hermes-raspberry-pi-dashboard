@@ -27,6 +27,10 @@ for kv in "CFBundleIdentifier com.thiagogcosta.hermes-dashboard" \
   key="${kv%% *}"; val="${kv#* }"
   pb "Set :$key $val" || pb "Add :$key string $val"
 done
+# macOS asks for Local Network access with this text; without the permission
+# ssh to the Pi fails with "No route to host".
+LAN_MSG="O Hermes Dashboard conecta por SSH ao Raspberry Pi na sua rede local."
+pb "Set :NSLocalNetworkUsageDescription $LAN_MSG" || pb "Add :NSLocalNetworkUsageDescription string $LAN_MSG"
 
 codesign --force --deep -s - "$APP"
 echo "Built: $APP ($VERSION)"

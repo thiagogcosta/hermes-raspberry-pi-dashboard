@@ -57,6 +57,10 @@ As respostas ficam em `~/.config/hermes-dashboard.conf`. Para trocar depois, **s
 O acesso SSH precisa ser por chave. Se ainda não for, o app oferece o botão **Configurar acesso**, que abre o
 Terminal, cria uma chave (`~/.ssh/id_ed25519`) se não existir e roda `ssh-copy-id` — você digita a senha do Pi uma vez.
 
+Se aparecer `No route to host` com o Pi ligado, o macOS está bloqueando o acesso do app à rede local: em
+**Ajustes do Sistema → Privacidade e Segurança → Rede Local**, ative **Hermes Dashboard** (o app oferece um botão
+que abre essa tela). Reinstalar ou atualizar o app pode pedir essa permissão de novo.
+
 Registro da última execução (ticket ocultado): `~/Library/Logs/hermes-dashboard.log`.
 
 ## Desenvolvimento

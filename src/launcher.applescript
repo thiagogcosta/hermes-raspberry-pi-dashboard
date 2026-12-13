@@ -64,6 +64,19 @@ on run
 		try
 			do shell script "ssh -f -N -o BatchMode=yes -o ConnectTimeout=8 -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L " & dashPort & ":127.0.0.1:" & dashPort & " " & quoted form of target & " 2>&1"
 		on error errMsg
+			-- macOS blocks LAN access for apps without the Local Network permission:
+			-- ssh then fails with "No route to host" even though the Pi is up.
+			if errMsg contains "No route to host" then
+				set lanMsg to "Não consegui alcançar " & target & " (" & errMsg & ")." & return & return & "Se o Pi está ligado, o macOS provavelmente está bloqueando o acesso à rede local deste app. Em Ajustes do Sistema → Privacidade e Segurança → Rede Local, ative \"Hermes Dashboard\" e abra o app de novo."
+				set choice to button returned of (display dialog lanMsg buttons {"Trocar Pi", "Cancelar", "Abrir Ajustes"} default button 3 with icon caution with title appTitle)
+				if choice is "Abrir Ajustes" then
+					open location "x-apple.systempreferences:com.apple.preference.security?Privacy_LocalNetwork"
+				else if choice is "Trocar Pi" then
+					askConfig()
+					run
+				end if
+				return
+			end if
 			set msg to "Não consegui conectar em " & target & "." & return & return & errMsg
 			if errMsg contains "Permission denied" then
 				set msg to msg & return & return & "Este Mac ainda não tem acesso por chave ao Pi. Clique em \"Configurar acesso\": o Terminal vai abrir e pedir a senha do Pi uma única vez."
